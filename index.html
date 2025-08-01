@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+  <script src="https://unpkg.com/vue@3.0.11/dist/vue.global.js"></script>
+</head>
+<body>
+  <h1>Minh Tuan shop</h1>
+
+  <div id="app">
+    <div class="nav-bar"></div>
+
+    <div class="product-display">
+      <div class="product-container">
+        <div class="product-image">
+          <!--challenge 7-->
+          <img 
+            v-bind:src="image" 
+            :class="{ 'out-of-stock-img': !instock }" 
+          />
+          <!--end challenge-->
+        </div>
+
+        <div class="product-info">
+          <h1>{{ title }}</h1>
+
+          <p v-if="instock">In Stock</p>
+          <p v-else>Out of Stock</p>
+
+          <!-- Challenge 2 -->
+          <p>{{ description }}</p>
+          <!-- End challenge -->
+
+          <!-- Challenge 3 -->
+          <a :href="url" target="_blank">More details</a>
+          <!-- End challenge 3 -->
+
+          <!-- Challenge 4 -->
+          <p v-if="onsale">On Sale</p>
+          <!-- End challenge 4 -->
+
+          <p>{{ saleMessage }}</p>
+
+          <!-- Challenge 9 – Using the product-details component -->
+          <product-details :details="details"></product-details>
+          <!-- End challenge 9 -->
+
+          <div v-for="(variant, index) in variants" 
+            :key="variant.id" 
+            @mouseover="updateVariant(index)"
+            class="color-circle" 
+            :style="{ backgroundColor: variant.color }">
+          </div>
+
+          <!-- Challenge 5 -->
+          <h3>Available Sizes</h3>
+          <ul>
+            <li v-for="size in sizes" :key="size">{{ size }}</li>
+          </ul>
+          <!-- End challenge 5 -->
+
+          <div class="cart">
+            <p>Cart({{ cart }})</p>
+          </div>
+
+          <button
+            class="button"
+            :class="{ disabledButton: !instock }"
+            :disabled="!instock"
+            @click="addToCart"
+          >
+            Add to Cart
+          </button>
+
+          <!--Challenge 6-->
+          <button class="button" v-on:click="removeFromCart">Remove Cart</button>
+          <!--end challenge 6-->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+  <script src="./components/ProductDetails.js"></script>
+  <script src="./components/ReviewForm.js"></script>
+  <script src="./components/ReviewList.js"></script>
+
+  <script>
+    const mountedApp = app.mount('#app')
+  </script>
+</body>
+</html>
